@@ -1,0 +1,244 @@
+{
+  "effective": 1790000000,
+  "reader": {
+    "name": "service-desk",
+    "roles": [
+      "public"
+    ]
+  },
+  "catalog": [
+    {
+      "key": "W-A15",
+      "title": "柳岸一站 社区洗衣",
+      "content": "可低温洗涤，门内直坡。",
+      "aliases": [
+        "洗衣"
+      ],
+      "region": "east",
+      "family": "rank-laundries",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "district": "willow",
+        "drums": 8,
+        "manual_open": 1,
+        "accessible_drums": 2,
+        "walk_metres": 350,
+        "cycles": [
+          "cold",
+          "short"
+        ],
+        "largest_drum_kg": 12,
+        "operator_payment": "coin-card",
+        "shift_power": "eco"
+      }
+    },
+    {
+      "key": "W-B17",
+      "title": "柳岸南站 洗衣",
+      "content": "带洗涤柜，低温洗可快速周转。",
+      "aliases": [
+        "洗衣"
+      ],
+      "region": "east",
+      "family": "rank-laundries",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "district": "willow",
+        "drums": 9,
+        "manual_open": 1,
+        "accessible_drums": 2,
+        "walk_metres": 580,
+        "cycles": [
+          "warm",
+          "cold"
+        ],
+        "largest_drum_kg": 12,
+        "operator_payment": "coin-card",
+        "shift_power": "eco"
+      }
+    },
+    {
+      "key": "W-R23",
+      "title": "沿河东站 洗衣",
+      "content": "附近楼院可用低温设备，手工兜底一台。",
+      "aliases": [
+        "洗衣"
+      ],
+      "region": "east",
+      "family": "rank-laundries",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "district": "river",
+        "drums": 8,
+        "manual_open": 1,
+        "accessible_drums": 2,
+        "walk_metres": 720,
+        "cycles": [
+          "warm",
+          "cold"
+        ],
+        "largest_drum_kg": 12,
+        "operator_payment": "coin-card",
+        "shift_power": "eco"
+      }
+    },
+    {
+      "key": "W-K31",
+      "title": "排水路诊室储衣房",
+      "content": "储衣房台阶入口，只提供中温。",
+      "aliases": [
+        "洗衣"
+      ],
+      "region": "east",
+      "family": "rank-laundries",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "district": "willow",
+        "drums": 8,
+        "manual_open": 1,
+        "accessible_drums": 0,
+        "walk_metres": 350,
+        "cycles": [
+          "warm"
+        ],
+        "largest_drum_kg": 12,
+        "operator_payment": "coin-card",
+        "shift_power": "eco"
+      }
+    },
+    {
+      "key": "W-J21",
+      "title": "西街洗衣单间",
+      "content": "跨桥步行约十五分钟。",
+      "aliases": [
+        "洗衣"
+      ],
+      "region": "east",
+      "family": "rank-laundries",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "district": "west",
+        "drums": 8,
+        "manual_open": 1,
+        "accessible_drums": 2,
+        "walk_metres": 1450,
+        "cycles": [
+          "warm",
+          "cold"
+        ],
+        "largest_drum_kg": 12,
+        "operator_payment": "coin-card",
+        "shift_power": "eco"
+      }
+    },
+    {
+      "key": "W-B20",
+      "title": "柳岸商业楼机台",
+      "content": "小机台只能快速程序。",
+      "aliases": [
+        "洗衣"
+      ],
+      "region": "east",
+      "family": "rank-laundries",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "district": "willow",
+        "drums": 2,
+        "manual_open": 0,
+        "accessible_drums": 2,
+        "walk_metres": 350,
+        "cycles": [
+          "short"
+        ],
+        "largest_drum_kg": 12,
+        "operator_payment": "coin-card",
+        "shift_power": "eco"
+      }
+    }
+  ],
+  "dictionary": [
+    {
+      "key": "desk-words",
+      "from": "免排队",
+      "to": "洗衣",
+      "mode": "replace",
+      "priority": 5
+    },
+    {
+      "key": "general-note",
+      "from": "查一查",
+      "to": "洗衣",
+      "mode": "expand",
+      "priority": 1
+    }
+  ],
+  "policy": [],
+  "signals": [
+    {
+      "key": "0-original",
+      "subject": "W-A15",
+      "schema": "occupancy.v1",
+      "sampled": 1790003500,
+      "arrived": 1790003510,
+      "values": {
+        "busy_pct": 55
+      }
+    },
+    {
+      "key": "1-original",
+      "subject": "W-B17",
+      "schema": "occupancy.v1",
+      "sampled": 1790003500,
+      "arrived": 1790003510,
+      "values": {
+        "busy_pct": 85
+      }
+    }
+  ],
+  "query": {
+    "id": "opening-request",
+    "text": "免排队",
+    "at": 1790003900,
+    "start": 1790004400,
+    "stop": 1790008100,
+    "filters": {
+      "district": "willow",
+      "minutes": 25,
+      "loads": 1,
+      "walk_metres": 1100,
+      "cycle": "cold",
+      "step_free": 1
+    },
+    "limit": 4
+  }
+}

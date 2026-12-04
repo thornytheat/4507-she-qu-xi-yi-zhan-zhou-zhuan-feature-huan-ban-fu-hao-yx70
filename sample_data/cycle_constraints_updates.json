@@ -1,0 +1,252 @@
+{
+  "clock": 1790016000,
+  "steps": [
+    {
+      "action": "stage",
+      "payload": {
+        "ticket": "counter-revision",
+        "channel": "catalog",
+        "base": 1,
+        "operations": [
+          {
+            "key": "W-B17",
+            "title": "柳岸南站 洗衣",
+            "content": "带洗涤柜，低温洗可快速周转。\n本条目由值班人员复核。",
+            "aliases": [
+              "洗衣"
+            ],
+            "region": "east",
+            "family": "rank-laundries",
+            "source": "municipal",
+            "starts": 1790000000,
+            "ends": 4000000000,
+            "roles": [
+              "public"
+            ],
+            "attrs": {
+              "district": "willow",
+              "drums": 9,
+              "manual_open": 1,
+              "accessible_drums": 2,
+              "walk_metres": 580,
+              "cycles": [
+                "warm",
+                "cold"
+              ],
+              "largest_drum_kg": 12,
+              "operator_payment": "coin-card",
+              "shift_power": "eco"
+            }
+          },
+          {
+            "key": "unclear-entry",
+            "title": "柳岸南站 洗衣",
+            "content": "带洗涤柜，低温洗可快速周转。\n本条目由值班人员复核。",
+            "aliases": [
+              "洗衣"
+            ],
+            "region": "east",
+            "family": "rank-laundries",
+            "source": "municipal",
+            "starts": 1790000000,
+            "ends": 4000000000,
+            "roles": [
+              "public"
+            ],
+            "attrs": {
+              "district": "willow",
+              "drums": 9,
+              "manual_open": 1,
+              "accessible_drums": 2,
+              "walk_metres": 580,
+              "cycles": [
+                "warm",
+                "cold"
+              ],
+              "unexpected": "??",
+              "largest_drum_kg": 12,
+              "operator_payment": "coin-card",
+              "shift_power": "eco"
+            }
+          },
+          {
+            "key": "W-B17",
+            "title": "柳岸南站 洗衣",
+            "content": "带洗涤柜，低温洗可快速周转。\n本条目由值班人员复核。",
+            "aliases": [
+              "洗衣"
+            ],
+            "region": "east",
+            "family": "rank-laundries",
+            "source": "municipal",
+            "starts": 1790000000,
+            "ends": 4000000000,
+            "roles": [
+              "public"
+            ],
+            "attrs": {
+              "district": "willow",
+              "drums": 9,
+              "manual_open": 1,
+              "accessible_drums": 2,
+              "walk_metres": 580,
+              "cycles": [
+                "warm",
+                "cold"
+              ],
+              "largest_drum_kg": 12,
+              "operator_payment": "coin-card",
+              "shift_power": "eco"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "publish",
+      "payload": {
+        "ticket": "counter-revision",
+        "effective": 1790004810
+      }
+    },
+    {
+      "action": "stage",
+      "payload": {
+        "ticket": "restriction-notice",
+        "channel": "policy",
+        "base": 1,
+        "operations": [
+          {
+            "key": "upstream-hold",
+            "action": "block",
+            "axis": "key",
+            "target": "W-A15",
+            "reason": "STATION_MAINTENANCE",
+            "subject": "*",
+            "starts": 1790000000,
+            "ends": 4000000000
+          }
+        ]
+      }
+    },
+    {
+      "action": "publish",
+      "payload": {
+        "ticket": "restriction-notice",
+        "effective": 1790004960
+      }
+    },
+    {
+      "action": "stage",
+      "payload": {
+        "ticket": "counter-arrivals",
+        "channel": "signals",
+        "base": 1,
+        "operations": [
+          {
+            "key": "unsupported",
+            "subject": "W-B17",
+            "schema": "unknown-v9",
+            "sampled": 1790005100,
+            "arrived": 1790005110,
+            "values": {
+              "busy_pct": 85
+            }
+          },
+          {
+            "key": "wrong-clock-order",
+            "subject": "W-B17",
+            "schema": "occupancy.v1",
+            "sampled": 1790005100,
+            "arrived": 1790005000,
+            "values": {
+              "busy_pct": 85
+            }
+          },
+          {
+            "key": "fresh-counter",
+            "subject": "W-B17",
+            "schema": "occupancy.v1",
+            "sampled": 1790005220,
+            "arrived": 1790005230,
+            "values": {
+              "busy_pct": 85
+            }
+          },
+          {
+            "key": "arrives-after-cutoff",
+            "subject": "W-B17",
+            "schema": "occupancy.v1",
+            "sampled": 1790005400,
+            "arrived": 1790006000,
+            "values": {
+              "busy_pct": 85
+            }
+          },
+          {
+            "key": "counter-v2",
+            "subject": "W-B17",
+            "schema": "cycle.v2",
+            "sampled": 1790005510,
+            "arrived": 1790005520,
+            "values": {
+              "active_drums": 7,
+              "free_drums": 3,
+              "rinsing": 2,
+              "open_machine_minutes": 70
+            }
+          },
+          {
+            "key": "future-v2",
+            "subject": "W-A15",
+            "schema": "cycle.v2",
+            "sampled": 1790005700,
+            "arrived": 1790007000,
+            "values": {
+              "active_drums": 8,
+              "free_drums": 3,
+              "rinsing": 2,
+              "open_machine_minutes": 70
+            }
+          },
+          {
+            "key": "invalid-capacity",
+            "subject": "W-R23",
+            "schema": "cycle.v2",
+            "sampled": 1790005490,
+            "arrived": 1790005500,
+            "values": {
+              "active_drums": 28,
+              "free_drums": 3,
+              "rinsing": 2,
+              "open_machine_minutes": 70
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "publish",
+      "payload": {
+        "ticket": "counter-arrivals",
+        "effective": 1790005080
+      }
+    }
+  ],
+  "query": {
+    "id": "revision-request",
+    "text": "免排队",
+    "at": 1790005800,
+    "start": 1790004400,
+    "stop": 1790008100,
+    "filters": {
+      "district": "willow",
+      "minutes": 25,
+      "loads": 1,
+      "walk_metres": 1100,
+      "cycle": "cold",
+      "step_free": 1
+    },
+    "limit": 4
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "intent": "rank-laundries",
+  "attributes": {
+    "district": {
+      "type": "text"
+    },
+    "drums": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "manual_open": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "accessible_drums": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "walk_metres": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "cycles": {
+      "type": "set"
+    },
+    "largest_drum_kg": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "operator_payment": {
+      "type": "text"
+    },
+    "shift_power": {
+      "type": "text"
+    }
+  },
+  "filters": {
+    "district": {
+      "type": "text"
+    },
+    "minutes": {
+      "type": "number",
+      "min": 1,
+      "max": 360
+    },
+    "loads": {
+      "type": "number",
+      "min": 1,
+      "max": 50
+    },
+    "walk_metres": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "cycle": {
+      "type": "text"
+    },
+    "step_free": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "max_wait": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "drum_kg": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "requires_cash": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "power_preference": {
+      "type": "text"
+    }
+  },
+  "schemas": {
+    "occupancy.v1": {
+      "busy_pct": [
+        0,
+        100
+      ]
+    },
+    "cycle.v2": {
+      "active_drums": [
+        0,
+        600
+      ],
+      "free_drums": [
+        0,
+        600
+      ],
+      "rinsing": [
+        0,
+        600
+      ],
+      "open_machine_minutes": [
+        0,
+        600
+      ]
+    }
+  },
+  "channels": {
+    "nearby-station": 0.7,
+    "equipment": 0.65
+  },
+  "result": "station_queue",
+  "signal_ttl": 4200,
+  "confidential": false,
+  "reading_trust": {
+    "occupancy.v1": 0.7,
+    "cycle.v2": 1.0,
+    "catalog": 0.5,
+    "unknown": 0.3
+  }
+}

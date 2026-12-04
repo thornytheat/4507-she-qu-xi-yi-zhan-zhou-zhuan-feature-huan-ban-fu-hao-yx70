@@ -1,0 +1,16 @@
+{
+  "id": "opening-request",
+  "text": "免排队",
+  "at": 1790003900,
+  "start": 1790004400,
+  "stop": 1790008100,
+  "filters": {
+    "district": "willow",
+    "minutes": 25,
+    "loads": 1,
+    "walk_metres": 1100,
+    "cycle": "cold",
+    "step_free": 1
+  },
+  "limit": 4
+}
