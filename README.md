@@ -19,8 +19,11 @@ python3 -m unittest discover -s tests -v
 ```sh
 python3 -m rinsequeue seed
 python3 -m rinsequeue rank-laundries --file sample_data/request.json --use-sample-reader
+python3 -m rinsequeue recheck opening-request --file sample_data/recheck_request.json --use-sample-reader
 python3 -m rinsequeue editions
 ```
+
+`recheck <回执标识>` 复算这趟要不要改站：读取签发时固化的请求，用换版后的机台特征在新查询时刻重新预测开洗时间，原站赶不上约定开洗时限即停用原建议。迟到观测不计入，旧回执原样保留，复算结果以独立回执固化并可回读。
 
 ## HTTP 服务
 
@@ -33,4 +36,4 @@ docker compose exec -T app python3 -m unittest discover -s tests -v
 docker compose down
 ```
 
-`POST /api/rank-laundries` 接收与 CLI 相同的查询 JSON。`/api/receipt/{id}` 回读证据。Compose 的 `register` 卷保留登记册与回执。变更动作、输入约束和访问凭据说明见 [接口与运行数据](docs/SPEC.md)。
+`POST /api/rank-laundries` 接收与 CLI 相同的查询 JSON。`POST /api/recheck/{id}` 凭既有回执在新查询时刻复算续用裁决。`/api/receipt/{id}` 回读证据。Compose 的 `register` 卷保留登记册与回执。变更动作、输入约束和访问凭据说明见 [接口与运行数据](docs/SPEC.md)。

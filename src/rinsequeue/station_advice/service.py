@@ -52,7 +52,9 @@ def outcome_marker(ticket):
 
 def persist(ledger, identifier, raw, actor, active, body, receipt_at):
     check = outcome_marker(body)
-    body['trace'] = dict(form='station_queue', issued_at=receipt_at, result_digest=check)
+    # 原样固化签发时的请求，供后续续用复算在新查询时刻重放；回执一经写入不再改写。
+    body['trace'] = dict(form='station_queue', issued_at=receipt_at, result_digest=check,
+                         request=canonical(raw))
     ledger.put_receipt(identifier, owner_hash(actor), fingerprint(raw), active.digest(), body, receipt_at)
     return body
 

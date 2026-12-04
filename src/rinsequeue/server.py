@@ -41,12 +41,15 @@ class HttpService:
                 return {'service': 'rinsequeue', 'status': 'ok' if all(self.desk.editions().values()) else 'empty'}
             case 'GET', '/routes':
                 return {'routes': ['GET /healthz', 'GET /routes', 'GET /api/editions', 'GET /api/receipt/{id}',
-                                   'POST ' + QUERY_ROUTE, *('POST /api/changes/' + name for name in sorted(UPDATES))]}
+                                   'POST /api/recheck/{id}', 'POST ' + QUERY_ROUTE,
+                                   *('POST /api/changes/' + name for name in sorted(UPDATES))]}
             case 'GET', '/api/editions':
                 parameters = parse_qs(uri.query)
                 return self.desk.editions(parameters.get('channel', [None])[0])
             case 'GET', location if location.startswith('/api/receipt/'):
                 return self.desk.receipt(unquote(location[len('/api/receipt/'):]), self.identity(credential))
+            case 'POST', location if location.startswith('/api/recheck/'):
+                return self.desk.recheck(unquote(location[len('/api/recheck/'):]), body, self.identity(credential))
             case 'POST', location if location == QUERY_ROUTE:
                 return self.desk.query(body, self.identity(credential))
             case 'POST', location if location.startswith('/api/changes/'):

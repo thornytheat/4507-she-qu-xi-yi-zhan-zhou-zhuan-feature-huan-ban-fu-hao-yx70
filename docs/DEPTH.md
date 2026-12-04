@@ -13,6 +13,7 @@ AI/ML - 搜索与推荐。观测版式和抵达时间 → 特征转换和缺测�
 | M5 机时特征兼容 | 核对可见的站点观测 | `观测变更与查询` | `src/rinsequeue/load_features/contracts.py` `src/rinsequeue/load_features/history.py` `src/rinsequeue/load_features/service.py` | `tests/test_load_features.py` |
 | M6 周转等待排序 | 输出可执行的业务结果 | `rank-laundries` | `src/rinsequeue/turnaround/contracts.py` `src/rinsequeue/turnaround/selection.py` `src/rinsequeue/turnaround/service.py` | `tests/test_turnaround.py` |
 | M7 到站建议 | 写入并回读版本凭据 | `GET /api/receipt/{id}` | `src/rinsequeue/station_advice/contracts.py` `src/rinsequeue/station_advice/audit.py` `src/rinsequeue/station_advice/service.py` | `tests/test_station_advice.py` |
+| M8 半路续用裁决 | 凭旧回执在新查询时刻复算改站 | `POST /api/recheck/{id}` `recheck` | `src/rinsequeue/station_advice/recheck.py` `src/rinsequeue/desk.py` | `tests/test_recheck.py` |
 
 ## 已知边界与回归
 
@@ -28,3 +29,5 @@ AI/ML - 搜索与推荐。观测版式和抵达时间 → 特征转换和缺测�
 | TRAP-50 | 通道的原始得分尺度不同 | 按名次归并保留来源 | `src/rinsequeue/nearby_stations/matching.py` | `tests/test_nearby_stations.py::TestCandidateDiscovery::test_lane_scale_invariant_and_derived_from_ranks` |
 | TRAP-53 | 长短查询混跑导致上下文串扰 | 每次检索单独处理请求的候选与上下文 | `src/rinsequeue/nearby_stations/service.py` | `tests/test_nearby_stations.py::TestCandidateDiscovery::test_mixed_query_sequence_does_not_poison_the_recall` |
 | TRAP-54 | 授权窗口或上游版本变化 | 拒绝旧回执的回读与复用 | `src/rinsequeue/station_advice/audit.py` | `tests/test_station_advice.py::TestReceiptGuard::test_reverification_rejects_changed_document_window` |
+| TRAP-56 | 半路改站时把换版后迟到的观测计入预测 | 复算沿用查询时刻上界，迟到样本不可见；旧回执原样保留，复算独立固化 | `src/rinsequeue/station_advice/recheck.py` `src/rinsequeue/load_features/history.py` | `tests/test_recheck.py::TestContinuationRecheck::test_late_arriving_observation_is_excluded_from_recheck_prediction` |
+| TRAP-57 | 原站预计赶不上约定开洗时限仍被续用 | 按绝对开洗时刻与时限对比，赶不上即停用原建议 | `src/rinsequeue/station_advice/recheck.py` | `tests/test_recheck.py::TestRecheckJudgement::test_missed_deadline_marks_original_stopped` |

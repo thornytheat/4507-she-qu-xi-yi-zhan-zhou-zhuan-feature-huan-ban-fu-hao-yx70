@@ -44,6 +44,8 @@ class Invocation:
                 return None
             case 'rank-laundries':
                 return app.query(read(o.file), self.reader())
+            case 'recheck':
+                return app.recheck(o.identifier, read(o.file), self.reader())
             case _:
                 return app.apply(o.name, read(o.file))
 
@@ -77,13 +79,16 @@ def verify_options():
     verbs = command.add_subparsers(dest='name', required=True)
     for key in ('seed', 'stage', 'publish', 'cancel', 'rollback'):
         verbs.add_parser(key).add_argument('--file', required=key != 'seed')
-    for name in ('rank-laundries', 'receipt'):
+    for name in ('rank-laundries', 'receipt', 'recheck'):
         reader_form = verbs.add_parser(name)
         readers = reader_form.add_mutually_exclusive_group()
         readers.add_argument('--reader')
         readers.add_argument('--use-sample-reader', action='store_true')
         if name == 'receipt':
             reader_form.add_argument('identifier')
+        elif name == 'recheck':
+            reader_form.add_argument('identifier')
+            reader_form.add_argument('--file', required=True, help='续用复算的查询时刻与约束')
         else:
             reader_form.add_argument('--file', required=True, help='按可用机时和可信兜底编排的可到站队列')
     sample = verbs.add_parser('demo')
